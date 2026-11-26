@@ -34,7 +34,7 @@ code: no images, sprites, sound files or game engine.
 | 3 | **Breaking the Blockade** | Steer past enemy ships to the island while a **storm** rolls in and the ships fire **cannonballs** | Fahim |
 | 4 | **The River of Monsters** | A **side-scrolling platformer**: run along the riverbank to the flag, jump the gaps, stomp the monsters, hit **?** blocks for coins, ride a floating log, dodge leaping fish; a checkpoint half way | Soriya |
 | 5 | **The Volcano Showdown** | Defeat the Chaos Crew among **erupting lava bombs**, then the **Chaos King** rises from the lava | Keya |
-| 6 | **Epilogue** (cutscene) | Back in the bedroom: GAME OVER… or is it? A golden star lies on the floor. THE END + credits | **Durjoy Saha** |
+| 6 | **Epilogue** (cutscene) | Back in the bedroom: GAME OVER… or is it? A golden star lies on the floor, and a horned river monster waves from the window. THE END + credits | **Durjoy Saha** |
 
 The levels were made by the team. The story, the story mode (title screen,
 cutscenes, chapter cards, lives), the level upgrades and the boss were added
@@ -108,8 +108,8 @@ Every level uses the same keys:
 | Sound | **M** on/off |
 
 Level extras: the dungeon's door code is typed with the number keys + **Enter**;
-the labyrinth's password is typed, then **Enter**. Letters work with Caps Lock
-on. The old keys (**H** launch pad, **B** treasure box) still work.
+the labyrinth's password is typed, then **Enter** (hint: it's the level's name,
+THE STAR ...). Letters work with Caps Lock on. The old keys (**H** launch pad, **B** treasure box) still work.
 
 To stop playing, just close the tab.
 
@@ -160,6 +160,9 @@ render correctly. The whole game is about 350 KB (`play/index.html`,
 - **Boat level:** a crash followed by R no longer crashes again at once (losing a heart each time); every restart starts with 2 safe seconds
 - **Level 4 is a real platformer:** a side-scrolling riverbank with gaps, stompable monsters, ? blocks, a floating log, leaping fish, a checkpoint and a goal flag
 - **The same keys in every level:** arrows or W/A/S/D move, Space jumps, E is the action key
+- **Labyrinth password matches the level's name:** the hint now says *THE STAR ...?*, and `labyrinth` (or `The Star Labyrinth`) opens the box; the old `maze` still works
+- **Ending:** a horned monster from the river taps on the bedroom window and waves, so Luffy knows it was all real
+- **Credits:** THE END card lists Durjoy Saha's work on the game, and the original level authors
 
 ## Team
 
