@@ -32,7 +32,7 @@ code: no images, sprites, sound files or game engine.
 | 1 | **The Dungeon** | Open 5 locked doors, each a different puzzle. Taking the key sets off an **earthquake**: dodge the falling rocks to the exit | **Durjoy Saha** |
 | 2 | **The Star Labyrinth** | A **dark maze lit only by Luffy's torch**. Collect stars, avoid the guardians, open the treasure box, then **escape before the labyrinth collapses** | Rifat |
 | 3 | **Breaking the Blockade** | Steer past enemy ships to the island while a **storm** rolls in and the ships fire **cannonballs** | Fahim |
-| 4 | **The River of Monsters** | The monsters **patrol**; jump on them to defeat them, collect coins | Soriya |
+| 4 | **The River of Monsters** | A **side-scrolling platformer**: run along the riverbank to the flag, jump the gaps, stomp the monsters, hit **?** blocks for coins, ride a floating log, dodge leaping fish; a checkpoint half way | Soriya |
 | 5 | **The Volcano Showdown** | Defeat the Chaos Crew among **erupting lava bombs**, then the **Chaos King** rises from the lava | Keya |
 | 6 | **Epilogue** (cutscene) | Back in the bedroom: GAME OVER… or is it? A golden star lies on the floor. THE END + credits | **Durjoy Saha** |
 
@@ -47,7 +47,7 @@ by Durjoy Saha.
 | ![Chapter card](screenshots/0d-chapter-3-card.png) | ![Earthquake](screenshots/1b-earthquake.png) |
 | **Labyrinth: torch light, collapsing** | **Blockade: the storm** |
 | ![Maze](screenshots/2-maze.png) | ![Sea](screenshots/3-sea.png) |
-| **River: stomping a monster** | **The volcano** |
+| **River: the side-scrolling run** | **The volcano** |
 | ![River](screenshots/4-river.png) | ![Volcano](screenshots/5-volcano.png) |
 | **The Chaos King** | **Back home** |
 | ![Chaos King](screenshots/5b-chaos-king.png) | ![Ending](screenshots/6-ending-star.png) |
@@ -62,7 +62,7 @@ level. The screen flashes red and shakes when a heart is lost:
 | Dungeon | a spike ball, a falling rock |
 | Labyrinth | a guardian (back to the start), or the collapse timer running out |
 | Blockade | crashing into a ship, a cannonball |
-| River | monsters, once the health bar is empty |
+| River | falling into the river; monsters and fish, once the 3-bar health is empty |
 | Volcano | HP reaching 0 (fire, lava, falling, lava bombs, fireballs, the boss) |
 
 At 0 hearts it's **Game Over**: press **R** to try the same chapter again with 5
@@ -84,7 +84,7 @@ and spinning gears. Five doors block the way:
 | 2 | A panel shows 4 random symbols like `( ) % !`. Each one is a Shift+number key (`!` = 1 … `)` = 0), so type the 4 digits and press **Enter**. The code is different every game |
 | 3 | Pull the lever to ride the lift up and over the wall |
 | 4 | Four levers must be pulled in the right order; a hint is painted on the wall |
-| 5 | Use the launch pad (**H**) to reach the key, dodge two swinging spike balls, and unlock the last door |
+| 5 | Stand on the launch pad and press **E**: it throws Luffy up to the key, which he grabs. Dodge two swinging spike balls, then press **E** at the last door |
 
 Taking the key sets off an earthquake: rocks fall from the ceiling, and a
 growing shadow on the floor shows where each one will land.
@@ -95,18 +95,21 @@ growing shadow on the floor shows where each one will land.
 
 Click the game first so it gets the keyboard.
 
-| Where | Keys |
+Every level uses the same keys:
+
+| Action | Keys |
 |---|---|
-| Anywhere | **M** sound on/off |
-| Title screen | **Space** start |
-| Prologue, chapter cards | **Space** or **Enter** to continue (or skip the cutscene) |
-| 1 Dungeon | **W/A/S/D** move · **Space** jump · **E** crates and levers · number keys + **Enter** for the code · **H** launch pad |
-| 2 Labyrinth | **Arrow keys** move · **B** open the treasure box (then type the password, **Enter**) |
-| 3 Blockade | **Arrow keys** steer · **R** try again after a crash |
-| 4 River | **A/D** move · **W** or **Space** jump (land on monsters to defeat them) |
-| 5 Volcano | **hold A/D** run · **W** jump · **J** sword (left) · **K** knife (right) · after winning: **Space** go home |
-| Epilogue | **Space** skip to THE END |
-| Game Over (any level) | **R** try this chapter again |
+| Move | **Arrow keys** or **W/A/S/D** (hold to keep moving) |
+| Jump | **Space** (in the river and the volcano **W** / **Up** jump too) |
+| Action | **E**: dungeon crates, levers and launch pad · labyrinth treasure box |
+| Attack | **J** sword (left) · **K** knife (right), volcano only |
+| Try again | **R** (after a boat crash, or on the Game Over screen) |
+| Continue / skip | **Space** or **Enter** |
+| Sound | **M** on/off |
+
+Level extras: the dungeon's door code is typed with the number keys + **Enter**;
+the labyrinth's password is typed, then **Enter**. Letters work with Caps Lock
+on. The old keys (**H** launch pad, **B** treasure box) still work.
 
 To stop playing, just close the tab.
 
@@ -124,7 +127,7 @@ To stop playing, just close the tab.
 - **Projectile physics:** cannonballs, lava bombs on arcs, fireballs aimed at the player
 - **DDA line drawing** and **Cohen–Sutherland line clipping**, implemented by hand in the labyrinth
 - **Scrolling camera** over a 4000-unit world in level 1
-- **Stroke and bitmap fonts**, centred by their real pixel width so they fit every window size
+- **Bitmap font:** one bold font drawn as pixel quads at whole-pixel sizes, with a drop shadow, centred by its real pixel width so it fits every window size
 - **Sound synthesis:** square, sine and triangle waves and noise written into WAV buffers in memory (played with Web Audio in the browser, `PlaySound` on Windows)
 - **Animation** driven by a 60 fps timer loop; time-based cutscene timelines
 
@@ -133,7 +136,7 @@ To stop playing, just close the tab.
 The game is plain C++ with old-style OpenGL (`glBegin` / `glEnd`) and GLUT. It
 is compiled to **WebAssembly** with [Emscripten](https://emscripten.org), using
 its legacy OpenGL emulation. A few things needed their own browser versions:
-text is drawn with a small pixel font (the browser's GLUT has no fonts), sounds
+text is drawn with a bold bitmap font generated from DejaVu Sans Bold (the browser's GLUT has no fonts), sounds
 play through Web Audio, and colours are sent with every vertex so gradients
 render correctly. The whole game is about 350 KB (`play/index.html`,
 `index.js`, `index.wasm`).
@@ -150,6 +153,13 @@ render correctly. The whole game is about 350 KB (`play/index.html`,
 8. **Volcano:** birds flew through the control text
 9. **Level 1:** the door-2 code wrote one byte past the end of its array
 10. **River:** the checks used level 1's player position, so monsters, coins and the middle platform never reacted
+
+## Latest update
+
+- **Readable text:** one bold, crisp font with a shadow behind bright text
+- **Boat level:** a crash followed by R no longer crashes again at once (losing a heart each time); every restart starts with 2 safe seconds
+- **Level 4 is a real platformer:** a side-scrolling riverbank with gaps, stompable monsters, ? blocks, a floating log, leaping fish, a checkpoint and a goal flag
+- **The same keys in every level:** arrows or W/A/S/D move, Space jumps, E is the action key
 
 ## Team
 
